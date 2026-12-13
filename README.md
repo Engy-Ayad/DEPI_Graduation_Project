@@ -1,407 +1,474 @@
-# DEPI Graduation Project
+# Chatbot SaaS
+### AI-Powered Company Assistant & Analytics Platform
 
-# &#x20;SocialFlow AI
+<p align="center">
+  <img src="https://img.shields.io/badge/Project-Chatbot%20SaaS-87CEEB?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Automation-n8n-orange?style=for-the-badge&logo=n8n" />
+  <img src="https://img.shields.io/badge/AI-Powered-blueviolet?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Interface-Telegram-26A5E4?style=for-the-badge&logo=telegram" />
+</p>
 
-### Intelligent Social Media Management & Analytics Automation
-
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Powered%20by-n8n-FF6D5A?style=for-the-badge&logo=n8n&logoColor=white](https://img.shields.io/badge/Powered%20by-n8n-FF6D5A?style=for-the-badge\&logo=n8n\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/AI-Powered-8B7CF6?style=for-the-badge](https://img.shields.io/badge/AI-Powered-8B7CF6?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Automation-Workflow-91C9E8?style=for-the-badge](https://img.shields.io/badge/Automation-Workflow-91C9E8?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Project-DEPI-171717?style=for-the-badge](https://img.shields.io/badge/Project-DEPI-171717?style=for-the-badge)" />
-\</p>
-
-\<p align="center">
-&#x20; \<b>From ideas to insights — one intelligent workflow.\</b>
-&#x20; \<br/>
-&#x20; An AI-powered automation system designed to simplify content management, streamline team collaboration, and transform social media data into actionable insights.
-\</p>
+<p align="center">
+  **One intelligent assistant. Connected company knowledge. Smarter decisions.**
+</p>
 
 ---
 
-## ◈ Overview
+##  1. Overview
 
-**SocialFlow AI** is an intelligent social media management and analytics automation system built using **n8n**.
+**Chatbot SaaS** is an AI-powered chatbot platform designed to help companies manage internal knowledge, organize employee ideas, and understand business performance through a unified conversational interface.
 
-It connects employees, administrators, AI services, and social media platforms through a unified automated workflow.
+Built using **n8n**, the platform connects Telegram, AI models, Google Sheets, Google Drive, and a vector-based knowledge retrieval system.
 
-The system allows employees to submit content ideas, uses AI to evaluate and enhance them based on the company's actual information, and gives administrators full control over approval and publishing decisions.
+The system supports two main user roles:
 
-It also processes uploaded social media analytics files, calculates performance metrics, compares reporting periods, and provides AI-assisted insights and recommendations through Telegram.
+- **Admin:** Manages company information, reviews employee submissions, makes approval decisions, and accesses analytics functions.
+- **Employee:** Interacts with the chatbot, submits ideas, and checks the status of submitted ideas.
 
-Rather than treating content management and analytics as separate tasks, SocialFlow AI brings them together into one connected workflow.
-
-## ✧ The Idea Behind the Project
-
-Managing social media involves more than simply creating posts.
-
-Teams need to:
-
-- Collect and organize ideas from different employees.
-- Make sure proposed content matches the company's identity and resources.
-- Review and approve ideas before production.
-- Coordinate content across multiple platforms.
-- Track performance and understand what works.
-- Turn raw analytics into meaningful decisions.
-
-These processes can become repetitive, disconnected, and time-consuming.
-
-**SocialFlow AI addresses these challenges by combining workflow automation, AI-powered assistance, structured data processing, and human decision-making.**
+Chatbot SaaS combines AI-powered information retrieval, idea management, human approval, and analytics reporting in one connected platform.
 
 ---
 
-## ✦ Core Features
+##  2. The Idea Behind the Project
 
-### 01. Team Collaboration & Idea Management
+Company information is often scattered across documents, while employee ideas and business performance data are managed separately.
 
-A Telegram-based interface provides separate experiences for administrators and employees.
+This can make it difficult to find reliable information, organize submissions, and understand performance.
 
-**Employee capabilities:**
+Chatbot SaaS addresses these challenges by bringing the main interactions into one intelligent assistant.
 
-- Submit new content ideas.
-- Provide project descriptions, campaign goals, and target audiences.
-- View previously submitted ideas.
-- Track submission status.
+Users can communicate with the system through Telegram instead of manually searching through documents or managing every operation separately.
 
-**Administrator capabilities:**
+The AI uses the company's uploaded information as a knowledge source, helps analyze and improve employee ideas, and interprets analytics data.
 
-- View pending ideas.
-- Access the ideas database.
-- Review submissions.
-- Accept, reject, keep, or delete ideas.
-- Manage company information.
-- Access analytics and publishing features.
-
-### 02. AI-Powered Idea Enhancement
-
-Once an idea is accepted for enhancement, the AI workflow:
-
-1. Retrieves relevant company information from the knowledge base.
-2. Combines the original idea with the retrieved information.
-3. Evaluates the idea in the context of the company's resources.
-4. Produces an enhanced content and production plan.
-5. Identifies the target audience and suitable content format.
-6. Recommends suitable platforms.
-7. Suggests shooting locations, equipment, and crew requirements.
-8. Estimates production effort.
-9. Highlights missing information when necessary.
-
-The generated plan is saved for review before proceeding.
-
-### 03. Company Knowledge Base
-
-The system allows administrators to upload company documents containing information such as:
-
-- Company and project information.
-- Team members and responsibilities.
-- Available equipment.
-- Studios and shooting locations.
-- Production capabilities.
-- Company guidelines and policies.
-
-Supported document formats include PDF, DOCX, and TXT.
-
-The uploaded information is processed and converted into embeddings for semantic retrieval.
-
-**Safe Knowledge Base Replacement**
-
-The system uses two knowledge storage slots:
-
-- `company_knowledge_a`
-- `company_knowledge_b`
-
-A new document is indexed in the inactive slot first. The system verifies the indexing result before activating the new knowledge base.
-
-This prevents an unsuccessful upload from replacing the currently active company information.
-
-### 04. Human-in-the-Loop Approval
-
-AI-generated results are not automatically treated as final decisions.
-
-Administrators receive Telegram notifications with interactive approval buttons.
-
-The workflow supports:
-
-- Accept.
-- Reject.
-- Keep.
-- Delete.
-
-Administrator decisions are recorded in Google Sheets, including the decision maker and decision timestamp.
-
-This ensures that important actions remain under human control.
-
-### 05. Content Organization & Publishing
-
-After a production plan receives administrator approval, the workflow creates structured content records for the supported platforms.
-
-The system organizes:
-
-- Project information.
-- Content hooks and captions.
-- Platform assignments.
-- Publishing dates.
-- Image URLs.
-- Publishing statuses.
-
-Administrators can use the **Publish Now** action to process approved and scheduled posts that are due.
-
-The publishing workflow supports:
-
-- Facebook text posts.
-- Facebook image posts.
-- Instagram image posts.
-
-Publishing results and errors are collected and recorded.
-
-### 06. Social Media Analytics
-
-Administrators can upload social media analytics exports in CSV or Excel format.
-
-The workflow:
-
-1. Extracts the uploaded data.
-2. Identifies and maps supported column names.
-3. Normalizes the data.
-4. Validates available fields.
-5. Detects duplicate records.
-6. Matches analytics records with projects or generated content when possible.
-7. Stores the processed results in Google Sheets.
-
-The analytics engine supports metrics including:
-
-| Metric          | Description                                 |
-| --------------- | ------------------------------------------- |
-| Reach           | Number of accounts reached                  |
-| Impressions     | Total content impressions                   |
-| Likes           | Likes and reactions                         |
-| Comments        | Comments and replies                        |
-| Shares          | Shares and reposts                          |
-| Saves           | Saved content                               |
-| Clicks          | Content and link clicks                     |
-| Engagement      | Likes + comments + shares + saves           |
-| Engagement Rate | Engagement relative to reach or impressions |
-
-The system also handles missing fields and unmatched records through warnings and fallback handling.
-
-### 07. Analytics Assistant & Weekly Reports
-
-The analytics engine performs the numerical calculations using JavaScript rather than relying on AI to calculate metrics.
-
-It supports analytical requests such as:
-
-- Performance summaries.
-- Platform comparisons.
-- Project rankings.
-- Content-type analysis.
-- Top-performing posts.
-- Worst-performing posts.
-- Engagement decline analysis.
-- Period comparisons.
-- Post counts.
-- Performance recommendations.
-
-The AI assistant interprets calculated results and turns them into readable insights.
-
-**Weekly Summary** provides:
-
-- Performance highlights.
-- Areas that need attention.
-- Comparisons with previous periods when sufficient data exists.
-- Actionable recommendations for the following week.
-
-The system avoids inventing numerical results when data is missing or insufficient.
-
-### 08. Automated Error Notifications
-
-A dedicated error-handling workflow uses n8n's Error Trigger.
-
-When a workflow execution fails, an alert is sent to the administrator through Telegram.
-
-This makes failures easier to identify and troubleshoot.
+Administrators remain in control of important decisions through a human approval process.
 
 ---
 
-## ◈ System Architecture
+## 3. Core Features
 
-The following diagram illustrates the main logical flow of the system.
+### 3.1. Role-Based Access
+
+The system supports two user roles with different permissions.
+
+| Admin | Employee |
+|---|---|
+| Manage company information | Submit new ideas |
+| View pending ideas | View submitted ideas |
+| Accept or reject ideas | Check idea status |
+| Keep or delete flagged ideas | Use permitted chatbot functions |
+| Upload analytics files | — |
+| Ask analytics questions | — |
+| Request weekly summaries | — |
+
+The system checks user permissions before allowing access to protected operations.
+
+### 3.2. Company Knowledge Base
+
+Administrators can upload a company information file containing relevant business information, such as:
+
+- Company overview.
+- Team members and their roles.
+- Available equipment and resources.
+- Studios and locations.
+- Company capacity.
+- Brand guidelines.
+- Internal policies.
+
+**Supported file formats:**
+
+`PDF` · `DOCX` · `TXT` · `CSV` · `JSON`
+
+The knowledge processing pipeline:
+
+1. Validates the uploaded file.
+2. Extracts its text.
+3. Splits the text into smaller chunks.
+4. Generates embeddings.
+5. Stores the resulting information in an in-memory vector store.
+6. Verifies successful indexing before activating the new knowledge base.
+
+The system uses two knowledge storage slots to support safe replacement.
+
+The new file is indexed into the inactive slot first. The active knowledge base is switched only after successful verification.
+
+This prevents an unsuccessful upload from replacing the currently active knowledge base.
+
+### 3.3. AI-Powered Idea Management
+
+Employees can submit their ideas directly through Telegram.
+
+The submission process collects the required information through a guided interaction, including:
+
+- Idea name.
+- Idea description.
+- Goal.
+- Target audience.
+
+The system verifies the submission owner and saves the idea with its initial review status.
+
+The AI can analyze submitted ideas and use relevant company information as context.
+
+Employees can also access their previously submitted ideas and check their statuses.
+
+### 3.4. Human-in-the-Loop Approval
+
+Chatbot SaaS includes an administrative approval process to ensure that important decisions remain under human control.
+
+Administrators can access pending ideas through Telegram and choose an action:
+
+- **Accept:** Approve the submitted idea.
+- **Reject:** Reject the submitted idea.
+- **Keep:** Retain a flagged idea for further consideration.
+- **Delete:** Remove a flagged idea.
+
+The system records the relevant decisions and updates the corresponding idea information.
+
+Administrative actions are restricted to authorized users.
+
+### 3.5. AI Idea Enhancement
+
+After an idea is accepted, the system can use AI to enhance it.
+
+The AI receives the accepted idea together with relevant company information retrieved from the knowledge base.
+
+It then generates an improved production plan based on the available context.
+
+The generated result is parsed and stored in Google Sheets, and the administrator receives a Telegram notification.
+
+This feature helps transform an initial employee idea into a more organized and actionable plan.
+
+### 3.6. Analytics Upload & Processing
+
+Administrators can upload company analytics files through Telegram.
+
+**Supported formats:**
+
+`CSV` · `XLSX`
+
+The analytics workflow:
+
+1. Receives the uploaded file.
+2. Identifies its format.
+3. Extracts the available records.
+4. Normalizes the data.
+5. Validates the resulting records.
+6. Stores valid analytics data in Google Sheets.
+
+The system processes analytics files provided by the administrator instead of depending on a paid automatic analytics data-fetching service.
+
+### 3.7. AI Analytics Assistant
+
+The analytics assistant helps administrators understand performance through conversational questions.
+
+The analytics engine processes the available data and calculates performance indicators.
+
+The AI analyst interprets the calculated results and presents them in understandable language.
+
+It can help identify:
+
+- Overall performance.
+- Engagement metrics.
+- Best-performing records.
+- Lowest-performing records.
+- Performance comparisons.
+- Weekly performance summaries.
+
+Administrators can use two main analytics functions through Telegram:
+
+**Ask Analytics:** Ask questions about the available analytics data and receive AI-assisted answers.
+
+**Weekly Summary:** Request a summary of the available weekly performance information.
+
+---
+
+## 4. System Architecture
+
+The system uses n8n as its central automation engine.
+
+Each workflow handles a specific responsibility, while Telegram provides a unified interaction channel.
+
+### Architecture Overview
+
+```mermaid
+flowchart TB
+    U["Admin & Employees"]
+    T["Telegram Bot"]
+    N["n8n Automation Engine"]
+
+    U --> T
+    T --> N
+
+    N --> R["Role & Permission Management"]
+    N --> K["Company Knowledge Base"]
+    N --> I["Idea Management"]
+    N --> A["Analytics Processing"]
+
+    K --> V["Embeddings & Vector Store"]
+    I --> S[("Google Sheets")]
+    A --> S
+
+    N --> AI["AI Models"]
+    N --> D["Google Drive"]
+
+    V --> AI
+    AI --> I
+    AI --> A
+
+    I --> T
+    K --> T
+    A --> T
+```
+
+### Main System Components
+
+| Component | Responsibility |
+|---|---|
+| Telegram Bot | Main user interaction interface |
+| n8n | Workflow orchestration and automation |
+| AI Models | Idea enhancement and analytics interpretation |
+| Knowledge Base | Company information retrieval |
+| Vector Store | Stores and retrieves embedded knowledge |
+| Google Sheets | Structured operational data |
+| Google Drive | Company file and upload-related storage |
+
+---
+
+## 5. Main Workflows
+
+### Idea Management Workflow
 
 ```mermaid
 flowchart TD
-    A["Telegram Interface"] --> B["Role & Access Control"]
-    B --> C["Employee Idea Submission"]
-    B --> D["Admin Dashboard & Actions"]
+    A["Employee Submits an Idea"] --> B["Telegram Trigger"]
+    B --> C["Collect Idea Information"]
+    C --> D["Verify Submission Owner"]
+    D --> E["Save Idea as Pending Review"]
+    E --> F["Confirm Submission to Employee"]
 
-    C --> E["Google Sheets"]
-    D --> E
+    F --> G["Admin Opens Pending Ideas"]
+    G --> H{"Admin Decision"}
 
-    E --> F["AI Idea Enhancement"]
-    G["Company Knowledge Base"] --> F
+    H -->|"Accept"| I["Update Idea Status"]
+    H -->|"Reject"| J["Update Idea Status"]
+    H -->|"Keep"| K["Retain Flagged Idea"]
+    H -->|"Delete"| L["Delete Flagged Idea"]
 
-    F --> H["Human Approval"]
-    H --> I["Content Organization"]
-    I --> J["Facebook & Instagram Publishing"]
-
-    K["Analytics CSV / Excel"] --> L["Data Extraction & Validation"]
-    L --> M["Analytics Engine"]
-    M --> N["AI Analytics Assistant"]
-    N --> O["Telegram Reports & Insights"]
-
-    P["Error Trigger"] --> Q["Admin Notifications"]
+    I --> M["AI Idea Enhancement"]
 ```
 
-## ◈ Technology Stack
-
-| Technology                   | Purpose                                                 |
-| ---------------------------- | ------------------------------------------------------- |
-| **n8n**                      | Workflow automation and orchestration                   |
-| **Telegram Bot API**         | User interface, notifications, and approvals            |
-| **Google Sheets**            | Structured data storage                                 |
-| **Google Drive**             | Company document backup                                 |
-| **AI Language Models**       | Idea enhancement and analytics interpretation           |
-| **Google Gemini Embeddings** | Company knowledge representation                        |
-| **Vector Store**             | Semantic document retrieval                             |
-| **JavaScript**               | Data processing, validation, and analytics calculations |
-| **Meta Graph API**           | Facebook and Instagram publishing                       |
-| **CSV / Excel**              | Analytics data input                                    |
-
----
-
-## ◈ Workflow Data Structure
-
-The system uses Google Sheets to organize its operational data.
-
-| Sheet             | Purpose                                       |
-| ----------------- | --------------------------------------------- |
-| Sheet1            | Original employee submissions and idea status |
-| Sheet2            | AI-enhanced ideas and production plans        |
-| Generated Content | Approved platform-specific content            |
-| Publishing Log    | Publishing results and execution records      |
-| Analytics Data    | Normalized social media analytics             |
-
-The workflow also uses Google Drive for company-document backup and knowledge-base management.
-
----
-
-## ◈ How It Works
+### Knowledge Base Workflow
 
 ```mermaid
-flowchart LR
-    A["Submit Idea"] --> B["Initial Review"]
-    B --> C["AI Enhancement"]
-    C --> D["Production Plan"]
-    D --> E["Admin Approval"]
-    E --> F["Content Records"]
-    F --> G["Scheduled Publishing"]
-    G --> H["Analytics Collection"]
-    H --> I["Performance Insights"]
+flowchart TD
+    A["Admin Uploads Company File"] --> B["File Validation"]
+    B --> C{"Valid File?"}
+
+    C -->|"No"| D["Return Validation Error"]
+    C -->|"Yes"| E["Extract Text"]
+
+    E --> F["Split into Chunks"]
+    F --> G["Generate Embeddings"]
+    G --> H["Store in Inactive Vector Slot"]
+    H --> I["Verify Indexing"]
+
+    I --> J{"Successful?"}
+    J -->|"No"| K["Keep Previous Active Knowledge"]
+    J -->|"Yes"| L["Activate New Knowledge Base"]
+    L --> M["Notify Administrator"]
 ```
 
-Each stage is connected through automated workflows, reducing repetitive manual tasks while maintaining administrator control.
+### AI Enhancement Workflow
+
+```mermaid
+flowchart TD
+    A["Accepted Idea"] --> B["Prepare AI Input"]
+    B --> C["Retrieve Relevant Company Information"]
+    C --> D["Build Company Context"]
+    D --> E["Check Knowledge Base Status"]
+
+    E --> F{"Knowledge Base Ready?"}
+    F -->|"No"| G["Flag or Handle the Idea"]
+    F -->|"Yes"| H["AI Enhances Idea"]
+
+    H --> I["Parse AI Result"]
+    I --> J["Save Enhanced Plan in Google Sheets"]
+    J --> K["Notify Administrator"]
+```
+
+### Analytics Workflow
+
+```mermaid
+flowchart TD
+    A["Admin Uploads Analytics File"] --> B["Identify File Format"]
+    B --> C["Extract CSV / XLSX Data"]
+    C --> D["Normalize Records"]
+    D --> E["Validate Data"]
+
+    E --> F{"Valid Data?"}
+    F -->|"No"| G["Return Validation Result"]
+    F -->|"Yes"| H["Save to Google Sheets"]
+
+    H --> I["Analytics Engine"]
+    I --> J["Calculate Metrics"]
+    J --> K["AI Analyst"]
+
+    K --> L["Generate Insights"]
+    L --> M["Send Results Through Telegram"]
+```
 
 ---
 
-## ◈ Security & Reliability
+## 6. Technology Stack
 
-The project includes several mechanisms designed to improve workflow reliability:
-
-- **Role-based access:** Administrative actions are restricted to authorized users.
-- **Owner verification:** Submitted ideas are checked against the configured user identity.
-- **Admin-only decisions:** Unauthorized users cannot approve or reject ideas.
-- **Safe knowledge replacement:** New company documents are verified before activation.
-- **Data validation:** Uploaded analytics files are checked before processing.
-- **Duplicate handling:** Repeated analytics records are identified.
-- **Missing-data handling:** Incomplete records generate warnings instead of silently producing unreliable results.
-- **Error notifications:** Failed executions trigger administrator alerts.
-- **Human approval:** AI-generated production plans require administrator review before proceeding.
+| Technology | Purpose |
+|---|---|
+| **n8n** | Workflow automation and system orchestration |
+| **Telegram Bot API** | User interaction and notifications |
+| **Google Sheets** | Structured data storage |
+| **Google Drive** | Company file and upload-related storage |
+| **OpenRouter** | Access to AI language models |
+| **Google Gemini Embeddings** | Embedding generation for knowledge retrieval |
+| **In-Memory Vector Store** | Company knowledge storage and retrieval |
+| **JavaScript** | Data processing, validation, and workflow logic |
 
 ---
 
-## ◈ Getting Started
+## 7. Data Management
+
+Google Sheets is used as the main structured data storage layer.
+
+The project organizes information into separate sheets according to its purpose.
+
+| Sheet | Purpose |
+|---|---|
+| Projects | Company and project-related information |
+| Sheet1 | Submitted ideas and their statuses |
+| Sheet2 | Enhanced idea information and related decisions |
+| Analytics Data | Processed analytics records |
+
+Google Drive is also integrated into the company information workflow for storing company files and upload-related records.
+
+---
+
+## 8. Security & Reliability
+
+Chatbot SaaS includes several mechanisms designed to improve reliability and protect its operations.
+
+| Mechanism | Description |
+|---|---|
+| Role-Based Permissions | Restricts administrative operations to authorized users |
+| Ownership Verification | Checks the owner of an employee submission |
+| Input Validation | Checks uploaded files and user submissions |
+| File Restrictions | Validates supported formats, content, and file size |
+| Knowledge Verification | Verifies indexing before activating new company information |
+| Safe Knowledge Replacement | Keeps the previous active knowledge base if a new upload fails |
+| Human Approval | Keeps administrators responsible for important decisions |
+| Error Handling | Detects failed executions and notifies the administrator |
+| Structured Records | Maintains organized operational data in Google Sheets |
+
+---
+
+## 9. Getting Started
 
 ### Prerequisites
 
-Before importing the workflow, prepare:
+Before running the project, prepare:
 
 - An n8n instance.
-- A Telegram Bot created through BotFather.
-- A Google account with access to Google Sheets and Google Drive.
-- The required AI model and embedding credentials.
-- A Meta developer setup with the required Facebook and Instagram permissions if publishing is enabled.
+- A Telegram Bot Token.
+- A Google account with Google Sheets and Google Drive access.
+- An OpenRouter API key.
+- Google Gemini API access for embeddings.
 
 ### Installation
 
-**1. Import the workflow**
+**1. Set up n8n**
 
-1. Open your n8n instance.
-2. Create or open a workflow.
-3. Import the provided JSON workflow file.
+Install and run n8n locally or on a server.
 
-**2. Configure credentials**
+**2. Import the workflows**
 
-Connect the required services through n8n Credentials:
+Import the provided n8n workflow JSON file into your n8n instance.
 
-- Telegram API.
-- Google Sheets OAuth2.
+**3. Configure credentials**
+
+Connect the required credentials for:
+
+- Telegram.
+- Google Sheets.
 - Google Drive.
-- Google Gemini Embeddings.
-- AI language model.
-- Facebook Graph API.
+- OpenRouter.
+- Google Gemini.
 
-**3. Configure workflow settings**
+**4. Configure workflow settings**
 
-Review the configuration nodes and replace the example or account-specific values with your own:
+Review the configuration nodes and update the required values, including:
 
-- Google Spreadsheet ID.
-- Telegram administrator Chat ID.
-- Employee IDs.
-- Timezone.
-- Company document and storage settings.
-- Facebook and Instagram publishing configuration.
+- Telegram administrator information.
+- Google Sheets document IDs.
+- Google Drive settings.
+- AI model configuration.
 
-**4. Prepare Google Sheets**
+**5. Activate the workflows**
 
-Create the required spreadsheet and configure the sheet names and columns expected by the workflow.
+Check that the required credentials and workflow configurations are correct, then activate the workflows.
 
-**5. Activate and test**
+**6. Start using Chatbot SaaS**
 
-Test each major flow independently before enabling the complete workflow.
+Open the Telegram bot and begin interacting with the system.
 
----
-
-## ◈ Important Notes
-
-- This repository contains an n8n workflow export, not a standalone application.
-- External services require their own accounts, credentials, and permissions.
-- Publishing depends on valid Meta API configuration and platform eligibility.
-- Instagram image publishing requires a publicly accessible image URL.
-- Analytics accuracy depends on the quality and availability of uploaded data.
-- The AI assistant works with calculated analytics facts and available company information; it does not replace human judgment.
-- Some features may require additional configuration before they can run successfully in a new environment.
+The administrator can start by uploading company information, while employees can use the available functions to submit ideas.
 
 ---
 
-## ◈ Project Information
+## 10. Important Notes
 
-**Program:** Digital Egypt Pioneers Initiative (DEPI)
-
-**Project Type:** AI & Workflow Automation
-
-**Main Focus Areas:**
-
-- Intelligent Workflow Automation
-- AI Integration
-- Semantic Search & Retrieval
-- Data Processing & Validation
-- Social Media Analytics
-- Human-in-the-Loop Systems
-- API Integration
+- Telegram is the main interaction channel for administrators and employees.
+- The uploaded company file is the knowledge source for relevant AI operations.
+- The knowledge base uses an in-memory vector store.
+- Google Sheets stores structured operational information.
+- Analytics data is provided through administrator-uploaded CSV or XLSX files.
+- The AI analyst interprets calculated analytics results.
+- Administrative approval is required for idea decisions.
+- API credentials and sensitive configuration values should never be published in a public repository.
 
 ---
 
-\<p align="center">
-&#x20; \<b>Built with logic. Powered by automation. Enhanced by AI.\</b>
-&#x20; \<br/>\<br/>
-&#x20; \<i>Turning scattered workflows into connected intelligence.\</i>
-\</p>
+## 11. Project Information
 
+| Field | Details |
+|---|---|
+| **Project Name** | Chatbot SaaS |
+| **Project Type** | AI-Powered Chatbot & Automation Platform |
+| **Main Platform** | n8n |
+| **User Interface** | Telegram Bot |
+| **Data Storage** | Google Sheets & Google Drive |
+| **AI Integration** | OpenRouter & Google Gemini Embeddings |
+| **Knowledge Retrieval** | In-Memory Vector Store |
+| **Developed As Part Of** | Digital Egypt Pioneers Initiative (DEPI) |
+
+### Key Capabilities
+
+- Role-based chatbot interaction.
+- Company knowledge base.
+- AI-powered information retrieval.
+- Employee idea submission and tracking.
+- Administrative idea review and approval.
+- AI-powered idea enhancement.
+- Analytics file processing.
+- AI-powered performance analysis.
+- Weekly summaries and conversational reporting.
+- Telegram notifications and error alerts.
+
+---
+
+<p align="center">
+  **Chatbot SaaS**
+  <br/>
+  Turning company knowledge and data into intelligent conversations.
+  <br/><br/>
+  <img src="https://img.shields.io/badge/Built%20with-n8n-orange?style=flat-square&logo=n8n" />
+  <img src="https://img.shields.io/badge/Powered%20by-AI-blueviolet?style=flat-square" />
+  <img src="https://img.shields.io/badge/Interface-Telegram-26A5E4?style=flat-square&logo=telegram" />
+</p>
